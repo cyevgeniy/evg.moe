@@ -1,7 +1,7 @@
 ---
 title: "Views"
 date: 2021-12-27
-draft: true
+draft: false
 ---
 
 What are views in the Oracle database.

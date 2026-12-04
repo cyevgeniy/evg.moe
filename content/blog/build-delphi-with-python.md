@@ -2,7 +2,7 @@
 title: "Building Delphi application with Python"
 date: 2022-03-14
 toc: false
-draft: true
+draft: false
 ---
 
 ## The problem we needed to solve

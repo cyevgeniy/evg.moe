@@ -1,7 +1,7 @@
 ---
 title: "How I spent half a hour because of a bad named variable"
 date: "2024-12-13"
-draft: true
+draft: false
 ---
 
 Recently I was working on a feature in our Vue app, and

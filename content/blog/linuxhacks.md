@@ -1,7 +1,7 @@
 ---
 title: "Linux hacks compilation"
 date: 2017-01-16
-draft: true
+draft: false
 ---
 
 ## Легкая работа с архивами из консоли в linux

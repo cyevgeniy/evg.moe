@@ -6,7 +6,7 @@ draft: false
 ---
 
 I've been an almost happy workflowy's user for about a year,
-and as [I wrote earlier]({{< ref "/posts/workflowy-review" >}}) , I'm done with workflowy.
+and as [I wrote earlier]({{< ref "/blog/workflowy-review" >}}) , I'm done with workflowy.
 Yesterday, I read their privacy policy more carefully, and, you
 know, it's full of gems, check it out:
 
