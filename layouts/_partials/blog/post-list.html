@@ -1,0 +1,6 @@
+<ul>
+  {{ range where . "Params.hidden" "!=" true }}
+  {{ $label := or .Title (.Summary | plainify | strings.TrimSpace | truncate 75) "Untitled post" }}
+  <li><a href="{{ .RelPermalink }}">{{ $label }}</a></li>
+  {{ end }}
+</ul>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <article>
+    {{ $hasDate := not .Date.IsZero }}
+    {{ $date := .Date.Format (default "2006.01.02" .Site.Params.dateFormat) }}
+    {{ if .Title }}
+      <h1>{{ .Title }}</h1>
+      {{ if $hasDate }}<p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ $date }}</time></p>{{ end }}
+    {{ else if $hasDate }}
+      <h1><time datetime="{{ .Date.Format "2006-01-02" }}">{{ $date }}</time></h1>
+    {{ else }}
+      <h1>Untitled post</h1>
+    {{ end }}
+
+    {{ if and .Params.toc (in .TableOfContents "<a ") }}
+      <details>
+        <summary>Table of contents</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+
+    {{ .Content }}
+
+    {{ with .GetTerms "tags" }}
+      <footer>
+        <p>Tags: {{ range . }} <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</p>
+      </footer>
+    {{ end }}
+  </article>
+{{ end }}

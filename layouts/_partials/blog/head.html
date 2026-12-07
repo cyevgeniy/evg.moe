@@ -1,0 +1,9 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ or .Title (.Summary | plainify | strings.TrimSpace | truncate 75) "Untitled post" }} | Evgeny</title>
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">
+{{ end }}
+{{ partial "blog/styles.html" . }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .Kind "taxonomy" }}
+    <ul>
+      {{ range .Pages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ partial "blog/post-list.html" .RegularPages }}
+  {{ end }}
+{{ end }}
