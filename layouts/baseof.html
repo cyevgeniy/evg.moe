@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ .Site.Language.LanguageCode }}">
+<head>
+  {{ partial "blog/head.html" . }}
+</head>
+<body>
+  <nav aria-label="Site">
+    <a href="{{ "" | relURL }}">Home</a>
+    {{ if ne .Path "/blog" }} · <a href="{{ "blog/" | relURL }}">Blog</a>{{ end }}
+    {{ if eq .Kind "term" }}{{ with .Parent }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+  </nav>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

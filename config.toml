@@ -1,16 +1,17 @@
 baseURL = 'https://evg.moe'
 languageCode = 'en-us'
-theme=["hugo-bearneo"]
 buildFuture = true
+
+[outputs]
+    # Generate the homepage feed at /index.xml. Hugo copies /index.html
+    # from static/index.html. The blog uses the default section outputs.
+    home = ["RSS"]
+
 [pagination]
     pagerSize=10
 
 [params]
     DateForm = "2006.01.02"
-    showIcons=false
-    notesPagerSize=200
-    groupByYear=true
-    postSearch = true
 
 
 [markup]
@@ -18,5 +19,7 @@ buildFuture = true
     style=""
     noHl=true
     codeFences=false
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
   [markup.goldmark.renderer]
     unsafe = true # Allow HTML in md files

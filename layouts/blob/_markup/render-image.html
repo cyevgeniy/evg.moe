@@ -1,0 +1,3 @@
+{{- if .IsBlock }}<p>{{ end -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- if .IsBlock }}</p>{{ end -}}
