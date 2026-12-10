@@ -176,7 +176,7 @@ As stated in the colorscheme's name, it has no syntax highlighting
 except comments.
 
 - [Sublime text](https://github.com/cyevgeniy/comments-only)
-- [VS Code](https://github.com/cyevgeniy/comments-only-theme-vscode)
+- [VS Code](https://marketplace.visualstudio.com/items?itemName=evg.comments-only)
 - [Vim](https://github.com/cyevgeniy/vim-comments-only)
 
 ## Tools {#tools}
