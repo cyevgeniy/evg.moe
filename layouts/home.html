@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="{{ .Site.Language.LanguageCode }}" itemscope itemtype="https://schema.org/Person">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evgeny</title>
+  <link rel="canonical" href="{{ .Permalink }}" itemprop="url">
+  {{ range slice "css/home.css" "css/cards.css" }}
+    {{ $stylesheet := resources.Get . | fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
+  {{ end }}
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="Evgeny">
+  {{ end }}
+</head>
+<body>
+  <header class="home-header">
+    <h1 itemprop="name">Evgeny</h1>
+  </header>
+  <p id="status" class="status" hidden></p>
+
+  <main class="home-feed">
+    {{ range $index, $section := .Site.Data.home_feed }}
+      <section class="feed-group"{{ if $section.title }} aria-labelledby="feed-{{ $index }}"{{ end }}>
+        {{ with $section.title }}
+          <div class="feed-heading">
+            <h2 id="feed-{{ $index }}">{{ . }}</h2>
+            {{ with $section.heading_link }}
+              <a href="{{ relURL (strings.TrimPrefix "/" .url) }}">{{ .title }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+        {{ with $section.markdown }}
+          <div class="feed-text">{{ $.RenderString (dict "display" "block") . }}</div>
+        {{ end }}
+        {{ with $section.links }}
+          <ul class="cards{{ if in (slice "tiles" "previews") $section.link_layout }} cards-{{ $section.link_layout }}{{ end }}" role="list">
+            {{ range . }}
+              <li>{{ partial "home/card.html" . }}</li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ with $section.posts }}
+          <ul class="cards" role="list">
+            {{ range . }}
+              {{ partial "home/post-card.html" . }}
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ with append (default (slice) $section.contacts) (default (slice) $section.compact_links) }}
+          <ul class="feed-compact-links" role="list">
+            {{ range . }}
+              <li>{{ partial "home/card.html" (merge . (dict "mode" "contact")) }}</li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      </section>
+    {{ end }}
+  </main>
+
+  <script src="{{ "js/feed-grid.js" | relURL }}" defer></script>
+  <script>
+    fetch('https://raw.githubusercontent.com/cyevgeniy/status/refs/heads/main/status.txt')
+      .then(response => response.ok ? response.text() : '')
+      .then(text => {
+        if (!text.trim()) return
+
+        const status = document.getElementById('status')
+        status.textContent = text
+        status.hidden = false
+      })
+      .catch(() => {
+        // The homepage works without a status.
+      })
+  </script>
+</body>
+</html>

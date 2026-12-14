@@ -1,0 +1,39 @@
+{{ $href := default "" .href }}
+{{ with .url }}
+  {{ $href = . }}
+  {{ if hasPrefix . "/" }}
+    {{ $href = relURL (strings.TrimPrefix "/" .) }}
+  {{ end }}
+{{ end }}
+{{ $classes := default "" .classes }}
+{{ if reflect.IsSlice $classes }}
+  {{ $classes = delimit $classes " " }}
+{{ end }}
+{{ if ne .mode "contact" }}
+  {{ $base := "card" }}
+  {{ if and (eq .mode "cover") .image }}
+    {{ $base = "card card-cover" }}
+  {{ end }}
+  {{ $classes = printf "%s %s" $base $classes }}
+{{ end }}
+{{ $colors := slice }}
+{{ with .text_background }}
+  {{ $colors = $colors | append (printf "--card-text-background: %s;" .) }}
+{{ end }}
+{{ with .text_color }}
+  {{ $colors = $colors | append (printf "--card-text-color: %s;" .) }}
+{{ end }}
+{{ if $href }}<a href="{{ $href }}" target="_blank" rel="noopener"{{ else }}<span{{ end }}{{ with strings.TrimSpace $classes }} class="{{ . }}"{{ end }}{{ with $colors }} style="{{ delimit . " " | safeCSS }}"{{ end }}>
+  {{ with .image }}
+    {{ $src := . }}
+    {{ if hasPrefix $src "/" }}
+      {{ $src = relURL (strings.TrimPrefix "/" $src) }}
+    {{ end }}
+    <img class="card-image" src="{{ $src }}" alt="{{ $.image_alt }}" loading="lazy" decoding="async">
+  {{ end }}
+  <span class="card-body">
+    {{ with .label }}<span class="card-label">{{ . }}</span>{{ end }}
+    {{ with .title }}<span class="card-title">{{ . }}</span>{{ end }}
+    {{ with or .text .description }}<span class="card-text">{{ . }}</span>{{ end }}
+  </span>
+{{ if $href }}</a>{{ else }}</span>{{ end }}
