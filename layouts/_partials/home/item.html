@@ -1,0 +1,22 @@
+{{ $href := default "" .href }}
+{{ with .url }}
+  {{ $href = . }}
+  {{ if hasPrefix . "/" }}
+    {{ $href = relURL (strings.TrimPrefix "/" .) }}
+  {{ end }}
+{{ end }}
+{{ if $href }}<a href="{{ $href }}" target="_blank" rel="noopener"{{ else }}<span{{ end }} class="entry{{ if and .featured .image }} entry-featured{{ else if .image }} entry-with-image{{ end }}">
+  {{ with .image }}
+    {{ $src := . }}
+    {{ if hasPrefix $src "/" }}
+      {{ $src = relURL (strings.TrimPrefix "/" $src) }}
+    {{ end }}
+    <img class="entry-image" src="{{ $src }}" alt="{{ $.image_alt }}"{{ if not $.featured }} loading="lazy"{{ end }} decoding="async">
+  {{ end }}
+  <span class="entry-copy">
+    {{ with .label }}<span class="entry-label">{{ . }}</span>{{ end }}
+    {{ with .title }}<span class="entry-title">{{ . }}</span>{{ end }}
+    {{ with or .text .description }}<span class="entry-description">{{ . }}</span>{{ end }}
+  </span>
+  {{ if $href }}<span class="entry-arrow" aria-hidden="true">↗</span>{{ end }}
+{{ if $href }}</a>{{ else }}</span>{{ end }}

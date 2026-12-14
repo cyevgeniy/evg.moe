@@ -1,100 +1,95 @@
-- markdown: |
+- placement: intro
+  markdown: |
     I’m a frontend developer who used to write PL/SQL. I still love SQL.
 
 - title: Writing
-  markdown: |
-    Posts about frontend development, editors, and databases.
+  placement: main
   # Put the featured article first. Its cover can come from the post's image bundle.
   posts:
     - page: /blog/why-such-site
       cover: hugo-dither-dithered.jpg
       blurb: Why I keep this site small, with simple HTML, minimal CSS, and a few dithered images.
-      text_background: "#eee6d4"
-      text_color: "#30261b"
     - page: /blog/js-is-object-empty
       cover: thumbnail.png
       blurb: How to check for empty objects, arrays, maps, and sets in JavaScript.
-      classes: [card-rose, card-cover-thumbnail]
     - page: /blog/make-for-frontend
       blurb: Use a Makefile to give everyday frontend commands consistent names.
-      classes: [card-mint, card-article]
     - page: /blog/jsdoc-typescript
       blurb: Type-check plain JavaScript with JSDoc and TypeScript.
-      classes: [card-lilac, card-article]
     - page: /blog/sublime_plugins
       blurb: Three Sublime Text plugins for a terminal, language support, and word counts.
-      classes: [card-peach, card-article]
     - page: /blog/nvl-is-not-lazy
       blurb: Why Oracle can evaluate both arguments to NVL, and when to use a short-circuiting alternative.
-      classes: [card-sky, card-article]
 
 - title: Projects
+  placement: main
+  link_layout: projects
   links:
     - title: Lmst
       url: https://lmst.online/
       description: A small Mastodon web client with no runtime dependencies.
       image: /img/logo-lmst.svg
-      classes: [card-lilac]
     - title: Orasql.ru
       url: https://orasql.ru/
       description: An example-based Oracle tutorial in Russian.
       image: /img/logo-orasql.png
-      classes: [card-lemon]
     - title: Luadocs
       url: https://cyevgeniy.github.io/luadocs/
       description: A reader-friendly Lua reference manual.
       image: /img/logo-luadocs.png
-      classes: [card-sky]
     - title: Comments-only for VS Code
       url: https://marketplace.visualstudio.com/items?itemName=evg.comments-only
       description: Light and dark themes with green comments and monochrome code.
       image: /img/logo-comments-only-vscode.png
-      classes: [card-mint]
   compact_links:
     - title: Pldoc
       url: https://github.com/cyevgeniy/pldoc
     - title: Jekyll True Minimal
       url: https://github.com/cyevgeniy/jekyll-true-minimal
 
-- title: Tools
-  markdown: |
-    I use **Sublime Text**, **Sublime Merge**, and **VS Code with Dev Containers**. This site runs on **Hugo**.
-
-    On paper, I use a **Pentel P209**, a **Rhodia No. 11**, and probably more sticky notes than notebook pages.
+- title: Short notes
+  placement: aside
+  heading_link:
+    title: RSS
+    url: /index.xml
+  notes: 3
 
 - title: Archive
+  placement: aside
   link_layout: previews
   heading_link:
     title: blob
     url: /blob/
-  markdown: |
-    Recent picks from my reading and listening logs.
   links:
     # Update the title and description here when the latest book in blob changes.
     - title: Пассажир
       label: Reading
       url: /blob/#books
       image: /img/archive/reading.svg
-      classes: [card-mint, card-slate]
       description: Жан Кристоф-Гранже
     # Update the title and artist here when you feature a different track from blob.
     - title: Cómo Me Quieres
       label: Music
       url: /blob/#music
       image: /img/archive/music.svg
-      classes: [card-sky, card-slate]
       description: Khruangbin
 
+- title: Tools
+  placement: aside
+  markdown: |
+    I use **Sublime Text**, **Sublime Merge**, and **VS Code with Dev Containers**. This site runs on **Hugo**.
+
+    On paper, I use a **Pentel P209**, a **Rhodia No. 11**, and probably more sticky notes than notebook pages.
+
 - title: Contact
-  link_layout: tiles
+  placement: aside
+  link_layout: social
   markdown: |
     Email me at **hi at evg.moe**.
   links:
     - title: GitHub
       url: ""
       image: /img/social/github.svg
-      classes: [card-social, card-github]
     - title: Bluesky
       url: ""
       image: /img/social/bluesky.svg
-      classes: [card-social, card-bluesky]

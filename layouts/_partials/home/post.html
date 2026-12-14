@@ -16,15 +16,12 @@
       {{ errorf "Home feed post %q references a missing cover image %q" $post.Path $cover }}
     {{ end }}
   {{ end }}
-  <li>{{ partial "home/card.html" (dict
+  <li>{{ partial "home/item.html" (dict
     "href" $post.RelPermalink
     "title" $title
     "text" (or .blurb ($description | truncate 150 | htmlUnescape))
-    "text_background" .text_background
-    "text_color" .text_color
     "image" $cover
     "image_alt" .cover_alt
-    "mode" "cover"
-    "classes" .classes
+    "featured" .featured
   ) }}</li>
 {{ end }}
