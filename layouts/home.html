@@ -16,7 +16,7 @@
   <header>
     <h1 itemprop="name">Evgeny<span>.</span></h1>
     <p>{{ $home.intro }}</p>
-    <a class="email" href="mailto:{{ $home.email }}">{{ $home.email }}</a>
+    {{ with $home.email }}<a class="email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
   </header>
   <main>
     <div>
@@ -41,13 +41,31 @@
             <dt>{{ .label }}</dt>
             <dd>{{ if .url }}<a href="{{ .url }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</dd>
           {{ end }}
+          <dt id="status-label" hidden>Status</dt>
+          <dd id="status" hidden></dd>
         </dl>
       </section>
-      <section aria-labelledby="favourites">
-        <h2 id="favourites">Favourite corners of the internet</h2>
-        <p>{{ range $i, $site := $home.favourites }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}</p>
-      </section>
     </div>
+    {{ range $index, $section := $home.sections }}
+      {{ with $section.content }}
+        <section aria-labelledby="section-{{ $index }}">
+          <h2 id="section-{{ $index }}">{{ $section.title }}</h2>
+          <div class="prose">{{ $.RenderString (dict "display" "block") . }}</div>
+        </section>
+      {{ end }}
+    {{ end }}
   </main>
+  <script>
+    fetch('https://raw.githubusercontent.com/cyevgeniy/status/refs/heads/main/status.txt')
+      .then(response => response.ok ? response.text() : '')
+      .then(text => {
+        if (!text.trim()) return
+        const status = document.getElementById('status')
+        status.textContent = text.trim()
+        status.hidden = false
+        document.getElementById('status-label').hidden = false
+      })
+      .catch(() => {}) // Leave the optional status hidden when offline.
+  </script>
 </body>
 </html>

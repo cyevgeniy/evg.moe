@@ -1,5 +1,4 @@
 intro: I’m a frontend developer who used to write PL/SQL. I still love SQL.
-email: hi@evg.moe
 
 projects:
   - title: orasql.ru
@@ -52,13 +51,24 @@ currently:
   - label: Music pick
     text: Khruangbin – Cómo Me Quieres
     url: https://khruangbin.bandcamp.com/track/c-mo-me-quieres
-  - label: Working on
-    text: Redesigning this site
 
-favourites:
-  - title: xahlee.info
-    url: http://xahlee.info
-  - title: antfu.me
-    url: https://antfu.me
-  - title: sadgrl.online
-    url: https://sadgrl.online
+# Add Markdown sections below both columns in display order.
+sections:
+  - title: Notes
+    content: |
+      A paragraph with **emphasis**.
+
+      - First item
+      - Second item
+  - title: Photos
+    content: |
+      ![Sunset](/img/sunset.jpg)
+  - title: Notes
+    content: |
+      A paragraph with **emphasis**.
+
+      - First item
+      - Second item
+  - title: Photos
+    content: |
+      ![Sunset](/img/sunset.jpg)
