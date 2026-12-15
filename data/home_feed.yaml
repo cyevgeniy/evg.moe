@@ -29,7 +29,7 @@ socials:
     image: img/social/raindrop.svg
   - title: Letterboxd
     description: Movies I watch
-    url: ""
+    url: "https://letterboxd.com/evgc/films/"
     image: img/social/letterboxd.svg
   - title: Goodreads
     description: Books I read
@@ -42,7 +42,9 @@ socials:
 
 uses:
   - >-
-    [Sublime Text](https://sublimetext.com), Sublime Merge, VS Code with Dev Containers, Figma, Brave, Hugo, TickTick and Purelymail.
+    [Sublime Text](https://sublimetext.com), [Sublime Merge](https://www.sublimemerge.com),
+    [VS Code](https://code.visualstudio.com) with [Dev Containers](https://containers.dev/),
+    Figma, Brave, Hugo, TickTick and Purelymail.
   - A Pentel P209 mechanical pencil, a Rhodia No. 11 notebook and lots of sticky notes.
 
 currently:
@@ -53,22 +55,13 @@ currently:
     url: https://khruangbin.bandcamp.com/track/c-mo-me-quieres
 
 # Add Markdown sections below both columns in display order.
-sections:
-  - title: Notes
-    content: |
-      A paragraph with **emphasis**.
-
-      - First item
-      - Second item
-  - title: Photos
-    content: |
-      ![Sunset](/img/sunset.jpg)
-  - title: Notes
-    content: |
-      A paragraph with **emphasis**.
-
-      - First item
-      - Second item
-  - title: Photos
-    content: |
-      ![Sunset](/img/sunset.jpg)
+# sections:
+#   - title: Notes
+#     content: |
+#       A paragraph with **emphasis**.
+#
+#       - First item
+#       - Second item
+#   - title: Photos
+#     content: |
+#       ![Sunset](/img/sunset.jpg)
