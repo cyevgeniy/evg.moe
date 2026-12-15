@@ -12,41 +12,42 @@
   {{ end }}
 </head>
 <body>
-  {{ $feed := .Site.Data.home_feed }}
-  <header class="home-header">
-    <h1 itemprop="name">Evgeny</h1>
-    {{ range where $feed "placement" "intro" }}
-      <div class="feed-text home-intro">{{ $.RenderString (dict "display" "block") .markdown }}</div>
-    {{ end }}
-    <p id="status" class="status" hidden></p>
+  {{ $home := site.Data.home_feed }}
+  <header>
+    <h1 itemprop="name">Evgeny<span>.</span></h1>
+    <p>{{ $home.intro }}</p>
+    <a class="email" href="mailto:{{ $home.email }}">{{ $home.email }}</a>
   </header>
-
-  <main class="home-feed">
-    <div class="feed-main">
-      {{ range where $feed "placement" "main" }}
-        {{ partial "home/section.html" (dict "home" $ "section" .) }}
-      {{ end }}
+  <main>
+    <div>
+      <section aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Elsewhere</h2>
+        {{ partial "home/list.html" $home.socials }}
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        {{ partial "home/list.html" $home.projects }}
+      </section>
     </div>
-    <aside class="feed-aside" aria-label="Notes and personal links">
-      {{ range where $feed "placement" "aside" }}
-        {{ partial "home/section.html" (dict "home" $ "section" .) }}
-      {{ end }}
-    </aside>
+    <div>
+      <section aria-labelledby="uses">
+        <h2 id="uses">Uses</h2>
+        {{ range $home.uses }}<p>{{ $.RenderString . }}</p>{{ end }}
+      </section>
+      <section aria-labelledby="currently">
+        <h2 id="currently">Currently</h2>
+        <dl>
+          {{ range $home.currently }}
+            <dt>{{ .label }}</dt>
+            <dd>{{ if .url }}<a href="{{ .url }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</dd>
+          {{ end }}
+        </dl>
+      </section>
+      <section aria-labelledby="favourites">
+        <h2 id="favourites">Favourite corners of the internet</h2>
+        <p>{{ range $i, $site := $home.favourites }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .title }}</a>{{ end }}</p>
+      </section>
+    </div>
   </main>
-
-  <script>
-    fetch('https://raw.githubusercontent.com/cyevgeniy/status/refs/heads/main/status.txt')
-      .then(response => response.ok ? response.text() : '')
-      .then(text => {
-        if (!text.trim()) return
-
-        const status = document.getElementById('status')
-        status.textContent = text
-        status.hidden = false
-      })
-      .catch(() => {
-        // The homepage works without a status.
-      })
-  </script>
 </body>
 </html>

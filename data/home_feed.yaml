@@ -1,95 +1,64 @@
-- placement: intro
-  markdown: |
-    I’m a frontend developer who used to write PL/SQL. I still love SQL.
+intro: I’m a frontend developer who used to write PL/SQL. I still love SQL.
+email: hi@evg.moe
 
-- title: Writing
-  placement: main
-  # Put the featured article first. Its cover can come from the post's image bundle.
-  posts:
-    - page: /blog/why-such-site
-      cover: hugo-dither-dithered.jpg
-      blurb: Why I keep this site small, with simple HTML, minimal CSS, and a few dithered images.
-    - page: /blog/js-is-object-empty
-      cover: thumbnail.png
-      blurb: How to check for empty objects, arrays, maps, and sets in JavaScript.
-    - page: /blog/make-for-frontend
-      blurb: Use a Makefile to give everyday frontend commands consistent names.
-    - page: /blog/jsdoc-typescript
-      blurb: Type-check plain JavaScript with JSDoc and TypeScript.
-    - page: /blog/sublime_plugins
-      blurb: Three Sublime Text plugins for a terminal, language support, and word counts.
-    - page: /blog/nvl-is-not-lazy
-      blurb: Why Oracle can evaluate both arguments to NVL, and when to use a short-circuiting alternative.
+projects:
+  - title: orasql.ru
+    url: http://orasql.ru
+    description: SQL and PL/SQL tutorial
+    image: img/logo-orasql.png
+  - title: lmst.online
+    url: https://lmst.online
+    description: Mastodon client
+    image: img/logo-lmst.svg
+  - title: Comments Only
+    url: https://github.com/cyevgeniy/comments-only
+    description: Editor color scheme
+    image: img/comment.svg
 
-- title: Projects
-  placement: main
-  link_layout: projects
-  links:
-    - title: Lmst
-      url: https://lmst.online/
-      description: A small Mastodon web client with no runtime dependencies.
-      image: /img/logo-lmst.svg
-    - title: Orasql.ru
-      url: https://orasql.ru/
-      description: An example-based Oracle tutorial in Russian.
-      image: /img/logo-orasql.png
-    - title: Luadocs
-      url: https://cyevgeniy.github.io/luadocs/
-      description: A reader-friendly Lua reference manual.
-      image: /img/logo-luadocs.png
-    - title: Comments-only for VS Code
-      url: https://marketplace.visualstudio.com/items?itemName=evg.comments-only
-      description: Light and dark themes with green comments and monochrome code.
-      image: /img/logo-comments-only-vscode.png
-  compact_links:
-    - title: Pldoc
-      url: https://github.com/cyevgeniy/pldoc
-    - title: Jekyll True Minimal
-      url: https://github.com/cyevgeniy/jekyll-true-minimal
+socials:
+  - title: GitHub
+    description: Code and projects
+    url: https://github.com/cyevgeniy
+    image: img/social/github.svg
+  - title: Bluesky
+    description: Thoughts and updates
+    url: ""
+    image: img/social/bluesky.svg
+  - title: Raindrop
+    description: Interesting links
+    url: https://evg-chbn.raindrop.page/public-78247586
+    image: img/social/raindrop.svg
+  - title: Letterboxd
+    description: Movies I watch
+    url: ""
+    image: img/social/letterboxd.svg
+  - title: Goodreads
+    description: Books I read
+    url: ""
+    image: img/social/goodreads.svg
+  - title: Last.fm
+    description: Music I listen to
+    url: ""
+    image: img/social/last.fm.svg
 
-- title: Short notes
-  placement: aside
-  heading_link:
-    title: RSS
-    url: /index.xml
-  notes: 3
+uses:
+  - >-
+    [Sublime Text](https://sublimetext.com), Sublime Merge, VS Code with Dev Containers, Figma, Brave, Hugo, TickTick and Purelymail.
+  - A Pentel P209 mechanical pencil, a Rhodia No. 11 notebook and lots of sticky notes.
 
-- title: Archive
-  placement: aside
-  link_layout: previews
-  heading_link:
-    title: blob
-    url: /blob/
-  links:
-    # Update the title and description here when the latest book in blob changes.
-    - title: Пассажир
-      label: Reading
-      url: /blob/#books
-      image: /img/archive/reading.svg
-      description: Жан Кристоф-Гранже
-    # Update the title and artist here when you feature a different track from blob.
-    - title: Cómo Me Quieres
-      label: Music
-      url: /blob/#music
-      image: /img/archive/music.svg
-      description: Khruangbin
+currently:
+  - label: Book pick
+    text: Пассажир by Jean-Christophe Grangé
+  - label: Music pick
+    text: Khruangbin – Cómo Me Quieres
+    url: https://khruangbin.bandcamp.com/track/c-mo-me-quieres
+  - label: Working on
+    text: Redesigning this site
 
-- title: Tools
-  placement: aside
-  markdown: |
-    I use **Sublime Text**, **Sublime Merge**, and **VS Code with Dev Containers**. This site runs on **Hugo**.
-
-    On paper, I use a **Pentel P209**, a **Rhodia No. 11**, and probably more sticky notes than notebook pages.
-
-- title: Contact
-  placement: aside
-  link_layout: social
-  markdown: |
-    Email me at **hi at evg.moe**.
-  links:
-    - title: GitHub
-      url: ""
-      image: /img/social/github.svg
-    - title: Bluesky
-      url: ""
-      image: /img/social/bluesky.svg
+favourites:
+  - title: xahlee.info
+    url: http://xahlee.info
+  - title: antfu.me
+    url: https://antfu.me
+  - title: sadgrl.online
+    url: https://sadgrl.online
