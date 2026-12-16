@@ -1,0 +1,65 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  padding: clamp(32px, 6vw, 76px) 24px;
+  max-width: 948px;
+  background: #fff;
+  color: #191b20;
+  font: 16px/1.5 "Helvetica Neue", Arial, sans-serif;
+}
+h2 { display: flex; align-items: center; justify-content: space-between }
+header { margin-bottom: clamp(36px, 5vw, 48px) }
+h1, h2, p, ul, dl, dd { margin: 0 }
+h1 { font: 500 clamp(46px, 7vw, 64px)/1 "Times New Roman", serif; letter-spacing: -.055em }
+h1 span { color: #e34c18 }
+header p { max-width: 56ch; margin: 14px 0 10px; font-size: 18px; letter-spacing: -.02em }
+a {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(#d4eaff, #d4eaff) left bottom / 100% 0% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+a:hover, a:focus-visible { background-size: 100% 100% }
+a:focus-visible { outline: 2px solid #245da8; outline-offset: 3px }
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: background-size 180ms ease-out }
+}
+.email, .item-link { display: inline-flex; gap: 9px; align-items: center }
+.email { text-decoration: underline; text-underline-offset: 4px }
+.email::before { content: ''; width: 17px; height: 13px; background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='%23191b20' stroke-width='1.5'%3E%3Crect x='1' y='1' width='16' height='12' rx='2'/%3E%3Cpath d='M1 2l8 6 8-6'/%3E%3C/svg%3E") }
+h2 { gap: 16px; margin-bottom: 16px; text-transform: uppercase; font: bold 13px/1.4 Menlo, monospace; letter-spacing: .095em }
+h2::after { content: ''; flex: 1; border-top: 1px solid #dce0e5 }
+main { display: grid; grid-template-columns: 1fr minmax(0, 1.1fr); gap: 36px 7% }
+main > section { grid-column: 1 / -1; min-width: 0 }
+main > div > section + section { margin-top: 36px }
+section > ul { padding: 0; list-style: none }
+section > ul, dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 20px }
+section > ul > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid }
+section > ul > li > span:last-child, dt { color: #575e69 }
+.item-link { align-self: start; justify-self: start }
+.item-link img { object-fit: contain }
+a.item-link::after { content: '↗'; font-size: .85em }
+main p + p, .prose > * + * { margin-top: 12px }
+.prose { overflow-wrap: anywhere }
+.prose :is(ul, ol) { padding-left: 1.4em; margin-bottom: 0 }
+.prose figure { margin-inline: 0 }
+.prose img { display: block; max-width: 100%; height: auto }
+.prose figcaption { margin-top: 4px; font-size: .9em; color: #575e69 }
+.prose pre { overflow-x: auto }
+main a:not(.item-link) { text-decoration: underline; text-decoration-color: #929aa6; text-underline-offset: 4px }
+@media (max-width: 840px) {
+  body { max-width: 610px }
+  main { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 440px) {
+  section > ul, dl { column-gap: 12px }
+  main { font-size: 15px }
+  .item-link { gap: 6px }
+  h2 { font-size: 12px; letter-spacing: .06em }
+}
+@media (max-width: 360px) {
+  body { padding-inline: 16px }
+  #projects + ul li { grid-template-columns: 1fr }
+  #projects + ul li > span { margin-left: 26px }
+}

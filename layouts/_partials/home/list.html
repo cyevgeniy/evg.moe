@@ -1,0 +1,11 @@
+<ul>
+  {{ range . }}
+    <li>
+      {{ if .url }}<a href="{{ .url }}" class="item-link" target="_blank">{{ else }}<span class="item-link">{{ end }}
+        <img src="{{ .image | relURL }}" width="20" height="18" alt="">
+        {{ .title }}
+      {{ if .url }}</a>{{ else }}</span>{{ end }}
+      <span>{{ .description }}</span>
+    </li>
+  {{ end }}
+</ul>

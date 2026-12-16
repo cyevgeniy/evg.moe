@@ -3,9 +3,8 @@ languageCode = 'en-us'
 buildFuture = true
 
 [outputs]
-    # Generate the homepage feed at /index.xml. Hugo copies /index.html
-    # from static/index.html. The blog uses the default section outputs.
-    home = ["RSS"]
+    # Render the YAML-driven homepage and publish the site feed.
+    home = ["HTML", "RSS"]
 
 [pagination]
     pagerSize=10

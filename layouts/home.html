@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ .Site.Language.LanguageCode }}" itemscope itemtype="https://schema.org/Person">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evgeny</title>
+  <link rel="canonical" href="{{ .Permalink }}" itemprop="url">
+  {{ $stylesheet := resources.Get "css/home.css" | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="Evgeny">
+  {{ end }}
+</head>
+<body>
+  {{ $home := site.Data.home_feed }}
+  <header>
+    <h1 itemprop="name">Evgeny<span>.</span></h1>
+    <p>{{ $home.intro }}</p>
+    {{ with $home.email }}<a class="email" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+  </header>
+  <main>
+    <div>
+      <section aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Elsewhere</h2>
+        {{ partial "home/list.html" $home.socials }}
+      </section>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Selected projects</h2>
+        {{ partial "home/list.html" $home.projects }}
+      </section>
+    </div>
+    <div>
+      <section aria-labelledby="uses">
+        <h2 id="uses">Uses</h2>
+        {{ range $home.uses }}<p>{{ $.RenderString . }}</p>{{ end }}
+      </section>
+      <section aria-labelledby="currently">
+        <h2 id="currently">Currently</h2>
+        <dl>
+          {{ range $home.currently }}
+            <dt>{{ .label }}</dt>
+            <dd>{{ if .url }}<a href="{{ .url }}">{{ .text }}</a>{{ else }}{{ .text }}{{ end }}</dd>
+          {{ end }}
+          <dt id="status-label" hidden>Status</dt>
+          <dd id="status" hidden></dd>
+        </dl>
+      </section>
+    </div>
+    {{ range $index, $section := $home.sections }}
+      {{ with $section.content }}
+        <section aria-labelledby="section-{{ $index }}">
+          <h2 id="section-{{ $index }}">{{ $section.title }}</h2>
+          <div class="prose">{{ $.RenderString (dict "display" "block") . }}</div>
+        </section>
+      {{ end }}
+    {{ end }}
+  </main>
+  <script>
+    fetch('https://raw.githubusercontent.com/cyevgeniy/status/refs/heads/main/status.txt')
+      .then(response => response.ok ? response.text() : '')
+      .then(text => {
+        if (!text.trim()) return
+        const status = document.getElementById('status')
+        status.textContent = text.trim()
+        status.hidden = false
+        document.getElementById('status-label').hidden = false
+      })
+      .catch(() => {}) // Leave the optional status hidden when offline.
+  </script>
+</body>
+</html>

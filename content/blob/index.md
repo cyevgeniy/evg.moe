@@ -194,7 +194,13 @@ except comments.
 
 - [TickTick](https://ticktick.com). Todo app.
 - [Purelymail](https://purelymail.com/). Much cheaper than Fastmail (I use it with custom domain).
-- ~~Fastmail~~. Stopped using it, because they changed their billing provider which doesn't accept payments from my bank. Fastmail increased my subscription for 6 month for free, and I was notified about that change, so had time to migrate to Purelymail.
+
+<details class="previous-tools">
+<summary>Previous tools</summary>
+
+~~Fastmail~~. Stopped using it, because they changed their billing provider which doesn't accept payments from my bank. Fastmail increased my subscription for 6 month for free, and I was notified about that change, so had time to migrate to Purelymail.
+
+</details>
 
 ### Analog {#analog}
 

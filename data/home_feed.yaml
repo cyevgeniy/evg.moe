@@ -1,0 +1,67 @@
+intro: I’m a frontend developer who used to write PL/SQL. I still love SQL.
+
+projects:
+  - title: orasql.ru
+    url: http://orasql.ru
+    description: SQL and PL/SQL tutorial
+    image: img/logo-orasql.png
+  - title: lmst.online
+    url: https://lmst.online
+    description: Mastodon client
+    image: img/logo-lmst.svg
+  - title: Comments Only
+    url: https://github.com/cyevgeniy/comments-only
+    description: Editor color scheme
+    image: img/comment.svg
+
+socials:
+  - title: GitHub
+    description: Code and projects
+    url: https://github.com/cyevgeniy
+    image: img/social/github.svg
+  - title: Bluesky
+    description: Thoughts and updates
+    url: ""
+    image: img/social/bluesky.svg
+  - title: Raindrop
+    description: Interesting links
+    url: https://evg-chbn.raindrop.page/public-78247586
+    image: img/social/raindrop.svg
+  - title: Letterboxd
+    description: Movies I watch
+    url: "https://letterboxd.com/evgc/films/"
+    image: img/social/letterboxd.svg
+  - title: Goodreads
+    description: Books I read
+    url: ""
+    image: img/social/goodreads.svg
+  - title: Last.fm
+    description: Music I listen to
+    url: ""
+    image: img/social/last.fm.svg
+
+uses:
+  - >-
+    [Sublime Text](https://sublimetext.com), [Sublime Merge](https://www.sublimemerge.com),
+    [VS Code](https://code.visualstudio.com) with [Dev Containers](https://containers.dev/),
+    Figma, Brave, Hugo, TickTick and Purelymail.
+  - A Pentel P209 mechanical pencil, a Rhodia No. 11 notebook and lots of sticky notes.
+
+currently:
+  - label: Book pick
+    text: Пассажир by Jean-Christophe Grangé
+  - label: Music pick
+    text: Khruangbin – Cómo Me Quieres
+    url: https://khruangbin.bandcamp.com/track/c-mo-me-quieres
+
+# Add Markdown sections below both columns in display order.
+# sections:
+#   - title: Notes
+#     content: |
+#       A paragraph with **emphasis**.
+#
+#       - First item
+#       - Second item
+#   - title: Photos
+#     content: |
+#       ![Sunset](/img/sunset.jpg)
